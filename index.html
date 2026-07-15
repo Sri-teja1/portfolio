@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sri Teja Kale — Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B1220;
+    --surface:#121B2E;
+    --surface-2:#0F1729;
+    --line:#2A3550;
+    --line-soft:#1F2A45;
+    --text:#F6F5F1;
+    --muted:#B7C0D1;
+    --accent:#F4C430;
+    --accent-soft:#F4C430;
+    --green:#F4C430;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--accent); color:#0B1220;}
+  a{color:inherit;}
+  .mono{font-family:'JetBrains Mono', monospace;}
+  .wrap{max-width:860px; margin:0 auto; padding:0 28px;}
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:blur(10px);
+    background:rgba(11,18,32,0.88);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:62px;}
+  .brand{font-family:'JetBrains Mono', monospace; font-weight:700; font-size:15px; letter-spacing:0.3px;}
+  .navlinks{display:flex; gap:26px; font-size:13.5px;}
+  .navlinks a{color:var(--muted); text-decoration:none; transition:color .2s; position:relative;}
+  .navlinks a::after{
+    content:""; position:absolute; left:0; bottom:-4px; width:0; height:1px;
+    background:var(--accent); transition:width .2s;
+  }
+  .navlinks a:hover{color:var(--text);}
+  .navlinks a:hover::after{width:100%;}
+
+  /* HERO */
+  header.hero{padding:84px 0 60px; border-bottom:1px solid var(--line);}
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace; font-size:13px; color:var(--accent-soft);
+    margin-bottom:20px; letter-spacing:0.3px;
+  }
+  h1{
+    font-size:clamp(30px, 5vw, 46px);
+    font-weight:700;
+    line-height:1.2;
+    letter-spacing:-0.4px;
+    margin-bottom:18px;
+  }
+  h1 .accent{color:var(--accent);}
+  .lede{color:var(--muted); font-size:16.5px; max-width:600px; margin-bottom:30px;}
+  .lede b{color:var(--text); font-weight:600;}
+  .cta-row{display:flex; gap:12px; flex-wrap:wrap;}
+  .btn{
+    font-size:13.5px; font-weight:500;
+    padding:11px 18px; border-radius:6px; text-decoration:none;
+    border:1px solid var(--line); transition:all .18s ease;
+    display:inline-block;
+  }
+  .btn.primary{background:var(--accent); color:#0B1220; border-color:var(--accent); font-weight:600;}
+  .btn.primary:hover{background:#f0c169; transform:translateY(-1px);}
+  .btn.ghost{color:var(--text);}
+  .btn.ghost:hover{border-color:var(--accent-soft); color:var(--accent); transform:translateY(-1px);}
+
+  section{padding:60px 0;}
+  .section-head{display:flex; align-items:baseline; gap:14px; margin-bottom:30px;}
+  h2{font-size:21px; font-weight:700; letter-spacing:-0.2px;}
+  h2::before{content:""; display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--accent); margin-right:10px; vertical-align:middle;}
+  .section-line{flex:1; height:1px; background:var(--line);}
+
+  /* SUMMARY */
+  .summary-block{
+    background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:10px;
+    padding:26px 28px; font-size:15.5px; color:var(--text);
+  }
+
+  /* EXPERIENCE — stacked cards with icon */
+  .job-list{display:flex; flex-direction:column; gap:18px;}
+  .job-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:14px;
+    padding:26px 28px; transition:border-color .2s, transform .2s, box-shadow .2s;
+  }
+  .job-card:hover{
+    border-color:var(--accent-soft);
+    transform:translateY(-2px);
+    box-shadow:0 12px 28px rgba(0,0,0,0.28);
+  }
+  .job-head{display:flex; gap:16px; align-items:flex-start;}
+  .job-icon{
+    flex:none; width:46px; height:46px; border-radius:11px;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:15px; color:#0B1220;
+    font-family:'JetBrains Mono', monospace;
+    box-shadow:0 0 0 1px rgba(244,196,48,0.35);
+    overflow:hidden;
+  }
+  .job-icon img{width:100%; height:100%; object-fit:contain; padding:6px; background:#fff;}
+  .job-body{flex:1; min-width:0;}
+  .job-top{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:2px;}
+  .job-role{font-weight:700; font-size:16.5px;}
+  .job-dates{font-family:'JetBrains Mono', monospace; font-size:12.5px; color:var(--muted); white-space:nowrap;}
+  .job-meta{font-size:13.5px; color:var(--accent-soft); margin-bottom:14px;}
+  .job-meta span.tag{color:var(--muted);}
+  .job-card ul{list-style:none; display:flex; flex-direction:column; gap:9px;}
+  .job-card li{font-size:14.5px; color:var(--text); padding-left:16px; position:relative;}
+  .job-card li::before{content:"—"; position:absolute; left:0; color:var(--muted); font-size:13px;}
+
+  /* PROJECTS — click to expand */
+  .proj-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .proj-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    padding:22px 24px; transition:border-color .2s, transform .2s, box-shadow .2s;
+    cursor:pointer; align-self:start;
+  }
+  .proj-card:hover{border-color:var(--accent-soft); transform:translateY(-2px); box-shadow:0 10px 24px rgba(0,0,0,0.25);}
+  .proj-card.open{border-color:var(--accent);}
+  .proj-top{display:flex; justify-content:space-between; align-items:center; gap:8px;}
+  .proj-title-row{display:flex; align-items:center; gap:10px; min-width:0;}
+  .proj-title{font-weight:700; font-size:15.5px; color:var(--text);}
+  .proj-date{font-family:'JetBrains Mono', monospace; font-size:11.5px; color:var(--muted); white-space:nowrap;}
+  .proj-chevron{
+    flex:none; width:22px; height:22px; border-radius:50%;
+    border:1px solid var(--line); display:flex; align-items:center; justify-content:center;
+    transition:transform .25s ease, border-color .2s;
+  }
+  .proj-card.open .proj-chevron{transform:rotate(45deg); border-color:var(--accent);}
+  .proj-chevron svg{width:11px; height:11px; stroke:var(--muted);}
+  .proj-card.open .proj-chevron svg{stroke:var(--accent);}
+  .proj-teaser{font-size:13.5px; color:var(--muted); margin-top:8px;}
+  .proj-detail{
+    max-height:0; overflow:hidden; opacity:0;
+    transition:max-height .35s ease, opacity .25s ease, margin-top .25s ease;
+  }
+  .proj-card.open .proj-detail{max-height:400px; opacity:1; margin-top:16px;}
+  .proj-detail ul{list-style:none; display:flex; flex-direction:column; gap:7px; margin-bottom:12px;}
+  .proj-detail li{font-size:13.8px; color:var(--text); padding-left:15px; position:relative; line-height:1.55;}
+  .proj-detail li::before{content:"—"; position:absolute; left:0; color:var(--line-soft);}
+  .proj-tags{display:flex; flex-wrap:wrap; gap:6px;}
+  .proj-tag{
+    font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--accent-soft);
+    background:var(--surface-2); border:1px solid var(--line);
+    padding:3px 8px; border-radius:5px;
+  }
+
+  /* SKILLS */
+  .skill-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr)); gap:14px;}
+  .skill-card{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:20px 22px;}
+  .skill-card .cat{font-size:12.5px; color:var(--accent-soft); margin-bottom:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.5px;}
+  .chips{display:flex; flex-wrap:wrap; gap:7px;}
+  .chip{
+    font-family:'JetBrains Mono', monospace; font-size:11.8px; color:var(--text);
+    background:var(--surface-2); border:1px solid var(--line);
+    padding:4px 9px; border-radius:5px; transition:border-color .15s, color .15s;
+  }
+  .chip:hover{border-color:var(--accent-soft); color:var(--accent);}
+
+  /* EDUCATION / CERTS */
+  .edu-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    padding:24px 26px; transition:border-color .2s, transform .2s;
+  }
+  .edu-card:hover{border-color:var(--accent); transform:translateY(-2px);}
+  .edu-row{display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:14px;}
+  .edu-row .school{font-weight:700; font-size:15.5px;}
+  .edu-row .dates{font-family:'JetBrains Mono', monospace; color:var(--accent); font-size:13px;}
+  .cert-list{display:flex; flex-direction:column; gap:8px; margin-top:6px;}
+  .cert-list li{list-style:none; font-size:14.5px; padding-left:18px; position:relative; color:var(--text);}
+  .cert-list li::before{content:"✓"; position:absolute; left:0; color:var(--accent); font-weight:700;}
+
+  /* CONTACT / FOOTER */
+  footer{border-top:1px solid var(--line); padding:64px 0 44px;}
+  .contact-title{font-size:30px; font-weight:700; margin-bottom:14px; letter-spacing:-0.4px;}
+  .contact-title .accent{color:var(--accent);}
+  .contact-links{display:flex; flex-wrap:wrap; gap:12px; margin-top:26px;}
+  .contact-links a{
+    font-size:13.5px; font-weight:500;
+    border:1px solid var(--line); padding:11px 18px; border-radius:7px;
+    text-decoration:none; color:var(--text); transition:all .18s;
+  }
+  .contact-links a:first-child{background:var(--accent); color:#0B1220; border-color:var(--accent); font-weight:700;}
+  .contact-links a:first-child:hover{background:#f8d668; transform:translateY(-1px);}
+  .contact-links a:not(:first-child):hover{border-color:var(--accent); color:var(--accent); transform:translateY(-1px);}
+  .fine{color:var(--muted); font-size:12.5px; margin-top:40px;}
+
+  @media (max-width:640px){
+    .navlinks{display:none;}
+    header.hero{padding:52px 0 40px;}
+    .proj-grid{grid-template-columns:1fr;}
+    .job-head{gap:12px;}
+    .job-card{padding:22px 20px;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">Sri Teja Kale</div>
+    <div class="navlinks">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">San Francisco, CA</div>
+    <h1>Software Engineer building <span class="accent">full-stack</span> systems that scale.</h1>
+    <p class="lede">2+ years shipping <b>Java, Spring Boot, React/Angular/Vue.js</b>, and cloud-native systems at <b>Walmart</b>, <b>HCL Tech</b>, and <b>Flipkart</b>, alongside security research at <b>coincent.ai</b> and teaching at <b>George Mason University</b>. MS in Computer Science, George Mason University.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="mailto:kalesriteja@gmail.com">Get in touch</a>
+      <a class="btn ghost" href="https://github.com/Sri-teja1/" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/sritejakale/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head"><h2>About</h2><div class="section-line"></div></div>
+    <div class="summary-block">
+      Software Engineer with 2+ years of experience building and shipping software systems in Java, Python, and JavaScript across backend, full-stack, and cloud-native environments. Experienced designing REST APIs, working with SQL and NoSQL databases, and building CI/CD pipelines in Agile/Scrum teams. Comfortable with AWS, Docker, and Kubernetes, and passionate about writing clean, reliable, well-tested code to solve real-world problems.
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head"><h2>Experience</h2><div class="section-line"></div></div>
+
+    <div class="job-list">
+
+      <div class="job-card">
+        <div class="job-head">
+          <div class="job-icon" style="background:var(--accent); color:#0B1220;">
+            <img src="logos/walmart.png" alt="Walmart logo" onerror="this.style.display='none'; this.parentElement.textContent='W';">
+          </div>
+          <div class="job-body">
+            <div class="job-top">
+              <span class="job-role">Software Developer — Compromise & Fraud Protection</span>
+              <span class="job-dates">Nov 2025 – Apr 2026</span>
+            </div>
+            <div class="job-meta">Walmart · Bentonville, AR</div>
+            <ul>
+              <li>Contributed to distributed Java microservices powering Walmart's Spark Shop Search platform using Apache Spark, Kafka, and Elasticsearch.</li>
+              <li>Built ML-assisted fraud detection logic, increasing detection precision by 10% while cutting false positives by 7%.</li>
+              <li>Designed and tested RESTful APIs across 20+ Java/Spring Boot microservices with 95%+ test coverage using JUnit and Mockito.</li>
+              <li>Investigated 30+ live-site incidents and drove root cause analysis, reducing average incident resolution time by 15%.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="job-card">
+        <div class="job-head">
+          <div class="job-icon" style="background:var(--accent); color:#0B1220;">
+            <img src="logos/gmu.png" alt="George Mason University logo" onerror="this.style.display='none'; this.parentElement.textContent='GM';">
+          </div>
+          <div class="job-body">
+            <div class="job-top">
+              <span class="job-role">Graduate Teaching Assistant — Senior Design Projects (IT 492/493)</span>
+              <span class="job-dates">Aug 2025 – May 2026</span>
+            </div>
+            <div class="job-meta">George Mason University, College of Engineering and Computing · Virginia, United States <span class="tag">· Part-time · On-site</span></div>
+            <ul>
+              <li>Guided students through project planning, requirements gathering, and execution for capstone projects.</li>
+              <li>Reviewed project documentation and gave feedback on testing plans, training materials, and final deliverables.</li>
+              <li>Coached students on communicating with sponsors and presenting their work professionally.</li>
+              <li>Supported multiple instructors across two semesters, adapting to different teaching styles and project expectations.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="job-card">
+        <div class="job-head">
+          <div class="job-icon" style="background:var(--accent); color:#0B1220;">
+            <img src="logos/hcltech.png" alt="HCL Tech logo" onerror="this.style.display='none'; this.parentElement.textContent='H';">
+          </div>
+          <div class="job-body">
+            <div class="job-top">
+              <span class="job-role">Associate Software Engineer</span>
+              <span class="job-dates">Oct 2023 – Jul 2024</span>
+            </div>
+            <div class="job-meta">HCL Tech · Hyderabad, India</div>
+            <ul>
+              <li>Built RESTful backend services in Java and Spring Boot for customer account management and transaction processing.</li>
+              <li>Built event-driven workflows using Apache Kafka, improving system throughput by 20%.</li>
+              <li>Integrated AWS DynamoDB and Amazon S3, reducing transaction lookup latency by 18%.</li>
+              <li>Streamlined CI/CD workflows using Jenkins, reducing deployment validation time by 25%.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="job-card">
+        <div class="job-head">
+          <div class="job-icon" style="background:var(--accent); color:#0B1220;">
+            <img src="logos/coincentai.png" alt="coincent.ai logo" onerror="this.style.display='none'; this.parentElement.textContent='C';">
+          </div>
+          <div class="job-body">
+            <div class="job-top">
+              <span class="job-role">Cybersecurity Intern</span>
+              <span class="job-dates">May 2023 – Jun 2023</span>
+            </div>
+            <div class="job-meta">coincent.ai <span class="tag">· Vulnerability Assessment · Ethical Hacking · Web Security</span></div>
+            <ul>
+              <li>Conducted vulnerability assessments and ethical hacking exercises on web applications and network environments.</li>
+              <li>Performed penetration testing against web applications to identify exploitable weaknesses and validate remediation effectiveness.</li>
+              <li>Applied cryptographic analysis techniques to evaluate the strength of encryption implementations and identify weaknesses.</li>
+              <li>Identified security weaknesses and documented mitigation recommendations.</li>
+              <li>Presented findings to technical and non-technical stakeholders.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="job-card">
+        <div class="job-head">
+          <div class="job-icon" style="background:var(--accent); color:#0B1220;">
+            <img src="logos/flipkart.png" alt="Flipkart logo" onerror="this.style.display='none'; this.parentElement.textContent='F';">
+          </div>
+          <div class="job-body">
+            <div class="job-top">
+              <span class="job-role">Full Stack Developer</span>
+              <span class="job-dates">Nov 2022 – Apr 2023</span>
+            </div>
+            <div class="job-meta">Flipkart · Hyderabad, India</div>
+            <ul>
+              <li>Built responsive seller dashboards in React.js and Spring Boot for catalog, inventory, and order management.</li>
+              <li>Integrated MySQL, Redis, and Elasticsearch, improving product retrieval performance by 30%.</li>
+              <li>Delivered 15+ production-ready features in an Agile team using Git, Docker, and Jenkins.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head"><h2>Projects</h2><div class="section-line"></div></div>
+    <p style="color:var(--muted); font-size:13px; margin-bottom:18px;">Click a project to see details.</p>
+    <div class="proj-grid">
+
+      <div class="proj-card" onclick="this.classList.toggle('open')">
+        <div class="proj-top">
+          <div class="proj-title-row"><span class="proj-title">CampusPulse</span></div>
+          <div class="proj-chevron"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+        </div>
+        <div class="proj-teaser">Full-stack CRUD platform with dual Angular / Vue.js frontends on a shared Spring Boot API.</div>
+        <div class="proj-detail">
+          <ul>
+            <li>Full-stack CRUD platform with dual frontend implementations (Angular 17 and Vue.js 3) on a shared Spring Boot 3 REST API with MySQL via JPA/Hibernate.</li>
+            <li>Designed 5 RESTful endpoints and led a full frontend migration from Angular to Vue.js while preserving the backend architecture.</li>
+            <li>Optimized MySQL queries and indexing, cutting average API response time by approximately 30% under load testing.</li>
+          </ul>
+          <div class="proj-tags">
+            <span class="proj-tag">Angular 17</span><span class="proj-tag">Vue.js 3</span>
+            <span class="proj-tag">Spring Boot 3</span><span class="proj-tag">MySQL</span><span class="proj-tag">JPA/Hibernate</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-card" onclick="this.classList.toggle('open')">
+        <div class="proj-top">
+          <div class="proj-title-row"><span class="proj-title">Patient Data Management using Blockchain</span></div>
+          <div class="proj-chevron"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+        </div>
+        <div class="proj-teaser">Decentralized system for securely managing medical records. <span class="mono" style="color:var(--muted); font-size:11.5px;">Nov 2022</span></div>
+        <div class="proj-detail">
+          <ul>
+            <li>Developed a decentralized system using blockchain to securely manage medical records.</li>
+            <li>Designed a user-friendly interface for patients and doctors to access and manage data, ensuring only authorized users can view sensitive information.</li>
+          </ul>
+          <div class="proj-tags">
+            <span class="proj-tag">Blockchain</span><span class="proj-tag">Smart Contracts</span><span class="proj-tag">Web UI</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-card" onclick="this.classList.toggle('open')">
+        <div class="proj-top">
+          <div class="proj-title-row"><span class="proj-title">Fundraiser Dapp</span></div>
+          <div class="proj-chevron"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+        </div>
+        <div class="proj-teaser">Decentralized crowdfunding platform. <span class="mono" style="color:var(--muted); font-size:11.5px;">Aug 2023</span></div>
+        <div class="proj-detail">
+          <ul>
+            <li>Created as a substitute for centralized crowdfunding platforms like Kickstarter, improving transparency and reducing fraud.</li>
+            <li>Allowed creators to raise funds while effectively managing their projects and the revenues derived from them.</li>
+          </ul>
+          <div class="proj-tags">
+            <span class="proj-tag">Blockchain</span><span class="proj-tag">Smart Contracts</span><span class="proj-tag">Web3</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-card" onclick="this.classList.toggle('open')">
+        <div class="proj-top">
+          <div class="proj-title-row"><span class="proj-title">Employee Tracking System</span></div>
+          <div class="proj-chevron"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+        </div>
+        <div class="proj-teaser">Web-based HR management system. <span class="mono" style="color:var(--muted); font-size:11.5px;">Dec 2023</span></div>
+        <div class="proj-detail">
+          <ul>
+            <li>Designed a web-based HR management system to streamline project management, leave management, and employee performance ratings.</li>
+            <li>Designed and managed databases to store and retrieve employee records efficiently using MySQL.</li>
+          </ul>
+          <div class="proj-tags">
+            <span class="proj-tag">MySQL</span><span class="proj-tag">HR Systems</span><span class="proj-tag">Web App</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head"><h2>Skills</h2><div class="section-line"></div></div>
+    <div class="skill-grid">
+      <div class="skill-card">
+        <div class="cat">Languages & Frameworks</div>
+        <div class="chips">
+          <span class="chip">Java</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span>
+          <span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Spring Boot</span>
+          <span class="chip">Hibernate</span><span class="chip">Angular</span><span class="chip">React</span>
+          <span class="chip">Vue.js</span><span class="chip">Node.js</span><span class="chip">C++</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="cat">Databases & DevOps</div>
+        <div class="chips">
+          <span class="chip">MySQL</span><span class="chip">Elasticsearch</span><span class="chip">REST APIs</span>
+          <span class="chip">Git</span><span class="chip">Jenkins</span><span class="chip">CI/CD</span>
+          <span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">Agile/Scrum</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="cat">Cloud</div>
+        <div class="chips">
+          <span class="chip">AWS</span><span class="chip">Azure</span><span class="chip">GCP</span>
+          <span class="chip">Wiz Cloud Security</span><span class="chip">AWS WAF</span>
+          <span class="chip">GCP Cloud Armor</span><span class="chip">IAM</span><span class="chip">Azure AD</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="cat">Security</div>
+        <div class="chips">
+          <span class="chip">Cryptography</span><span class="chip">Cryptanalysis</span>
+          <span class="chip">Ethical Hacking</span><span class="chip">Penetration Testing</span>
+          <span class="chip">Vulnerability Assessment</span><span class="chip">Web Security</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="cat">Leadership & Communication</div>
+        <div class="chips">
+          <span class="chip">Mentoring</span><span class="chip">Project Management</span>
+          <span class="chip">Technical Writing</span><span class="chip">Requirements Analysis</span>
+          <span class="chip">Presentation Skills</span><span class="chip">Stakeholder Management</span>
+          <span class="chip">SDLC</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head"><h2>Education & Certifications</h2><div class="section-line"></div></div>
+    <div class="edu-card">
+      <div class="edu-row">
+        <span class="school">George Mason University — MS, Computer Science</span>
+        <span class="dates mono">Fairfax, VA · 2024–2026</span>
+      </div>
+      <ul class="cert-list">
+        <li>Microsoft Certified: Azure Developer Associate</li>
+        <li>Oracle Cloud Infrastructure Certified Architect Associate</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-title">Let's build <span class="accent">something.</span></div>
+    <p style="color:var(--muted); max-width:520px;">Open to full-stack and backend software engineering roles. Reach out directly or find me on GitHub and LinkedIn.</p>
+    <div class="contact-links">
+      <a href="mailto:kalesriteja@gmail.com">kalesriteja@gmail.com</a>
+      <a href="https://github.com/Sri-teja1/" target="_blank" rel="noopener">github.com/Sri-teja1</a>
+      <a href="https://www.linkedin.com/in/sritejakale/" target="_blank" rel="noopener">linkedin.com/in/sritejakale</a>
+    </div>
+    <div class="fine">San Francisco, CA</div>
+  </div>
+</footer>
+
+</body>
+</html>
