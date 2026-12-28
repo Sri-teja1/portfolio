@@ -1,13 +1,11 @@
 <div align="center">
 
-# Developer Portfolio
+<img src="https://github.com/Sri-teja1/Sri-teja1/raw/refs/heads/main/portfolio-preview.svg" width="78%" alt="Developer Portfolio — Responsive single-page engineering portfolio"/>
 
-**Responsive single-page engineering portfolio**
-
-![HTML](https://img.shields.io/badge/HTML-Markup-0F766E?style=flat-square)
-![CSS](https://img.shields.io/badge/CSS-Styling-1E293B?style=flat-square)
-![JavaScript](https://img.shields.io/badge/JavaScript-Interactivity-2563EB?style=flat-square)
-[![Live site](https://img.shields.io/badge/GitHub_Pages-Live-0F766E?style=flat-square)](https://sri-teja1.github.io/portfolio/)
+![HTML](https://img.shields.io/badge/HTML-Markup-6D28D9?style=flat-square)
+![CSS](https://img.shields.io/badge/CSS-Styling-1A1B2E?style=flat-square)
+![JavaScript](https://img.shields.io/badge/JavaScript-Interactivity-0E7490?style=flat-square)
+[![Live site](https://img.shields.io/badge/GitHub_Pages-Live-6D28D9?style=flat-square)](https://sri-teja1.github.io/portfolio/)
 
 [Live demo](https://sri-teja1.github.io/portfolio/) · [Overview](#overview) · [Key features](#key-features) · [Getting started](#getting-started)
 
