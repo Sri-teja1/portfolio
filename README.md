@@ -1,55 +1,54 @@
-<div align="center">
+# Developer Portfolio
 
-<img src="https://github.com/Sri-teja1/Sri-teja1/raw/refs/heads/main/portfolio-preview.svg" width="78%" alt="Developer Portfolio — Responsive single-page engineering portfolio"/>
+**Responsive single-page engineering portfolio**
 
-![HTML](https://img.shields.io/badge/HTML-Markup-6D28D9?style=flat-square)
-![CSS](https://img.shields.io/badge/CSS-Styling-1A1B2E?style=flat-square)
-![JavaScript](https://img.shields.io/badge/JavaScript-Interactivity-0E7490?style=flat-square)
-[![Live site](https://img.shields.io/badge/GitHub_Pages-Live-6D28D9?style=flat-square)](https://sri-teja1.github.io/portfolio/)
+`HTML` · `CSS` · `JavaScript` · `GitHub Pages`
 
-[Live demo](https://sri-teja1.github.io/portfolio/) · [Overview](#overview) · [Key features](#key-features) · [Getting started](#getting-started)
-
-</div>
-
----
+[View live portfolio](https://sri-teja1.github.io/portfolio/) · [Overview](#overview) · [Architecture](#architecture) · [Local setup](#local-setup) · [Verification](#verification)
 
 ## Overview
 
-A responsive, single-page developer portfolio introducing my software engineering background and showcasing my experience, technical projects, toolkit and education. It uses native web technologies and a lightweight design without requiring a frontend framework or build pipeline.
+A single-page portfolio that showcases my software engineering experience, selected projects, technical toolkit and education. It uses native web technologies without requiring a framework or build pipeline.
 
-## Key features
+**Status:** Published through GitHub Pages.
 
-| Capability | Implementation |
-| --- | --- |
-| Responsive design | Adaptive layouts for desktop and mobile screens |
-| Experience | Organized professional experience and education |
-| Project showcase | Expandable project cards with technology tags |
-| Skills | Categorized technical toolkit |
-| Navigation | Section links and contact shortcuts |
+## Features
 
-## Architecture
-
-```mermaid
-flowchart LR
-    A["Browser"] --> B["index.html"]
-    B --> C["HTML content"]
-    B --> D["CSS layout and styling"]
-    B --> E["JavaScript interactions"]
-```
+- Responsive layouts with interactive project cards
+- Organized experience, skills, education and certifications
+- Project descriptions and technology tags
+- Section navigation and professional contact shortcuts
+- Lightweight static implementation
 
 ## Tech stack
 
-| Layer | Tools |
-| --- | --- |
+| Layer | Technology |
+| :--- | :--- |
 | Structure | HTML5 |
 | Styling | CSS, responsive layout |
 | Interactivity | Vanilla JavaScript |
 | Typography | Inter, JetBrains Mono |
 | Hosting | GitHub Pages |
 
-## Getting started
+## Architecture
 
-Clone the repository and open the page in your browser:
+```mermaid
+flowchart LR
+    A[Browser] --> B[index.html]
+    B --> C[HTML content]
+    B --> D[CSS layout and styling]
+    B --> E[JavaScript interactions]
+```
+
+## Repository structure
+
+```text
+portfolio/
+├── index.html  # Page content, styling and interactions
+└── README.md   # Documentation
+```
+
+## Local setup
 
 ```bash
 git clone https://github.com/Sri-teja1/portfolio.git
@@ -57,26 +56,24 @@ cd portfolio
 open index.html
 ```
 
-The final command is for macOS. On other operating systems, open `index.html` directly in any modern browser.
+The last command is for macOS. On other operating systems, open `index.html` in a modern browser.
 
-## Project structure
+## Configuration
 
-```text
-portfolio/
-├── index.html   # Page content, styles and interactions
-└── README.md    # Project documentation
-```
+Content and styling are defined in `index.html`. No environment variables, API keys or frontend dependencies are required.
+
+## Verification
+
+Check desktop and mobile layouts, project-card interactions, navigation, contact links and repository links. View the [GitHub Pages deployment history](https://github.com/Sri-teja1/portfolio/actions).
 
 ## Deployment
 
-The portfolio is published through GitHub Pages.
+Hosted via GitHub Pages: [sri-teja1.github.io/portfolio](https://sri-teja1.github.io/portfolio/).
 
-**Live website:** [sri-teja1.github.io/portfolio](https://sri-teja1.github.io/portfolio/)
+## Limitations
+
+The site is a static portfolio, not a backend application. Separate project repositories document their own runtime and deployment requirements.
 
 ---
 
-<div align="center">
-
-**Sri Teja Kale** · [GitHub](https://github.com/Sri-teja1) · [LinkedIn](https://www.linkedin.com/in/sritejakale/)
-
-</div>
+**Developed by Sri Teja Kale** · [GitHub profile](https://github.com/Sri-teja1) · [LinkedIn](https://www.linkedin.com/in/sritejakale/)
